@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Interativo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: #121212; color: #fff; display: flex; height: 100vh; }
+        #sidebar { width: 250px; background: #1e1e1e; padding: 20px; border-right: 1px solid #333; }
+        #sidebar h2 { margin-bottom: 20px; }
+        .category { padding: 10px; margin-bottom: 10px; background: #2a2a2a; border-radius: 8px; cursor: pointer; }
+        .category:hover { background: #383838; }
+        #main { flex: 1; display: flex; flex-direction: column; }
+        #chat { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { background: #2a2a2a; padding: 10px 15px; border-radius: 10px; max-width: 70%; }
+        .input-area { padding: 20px; display: flex; gap: 10px; border-top: 1px solid #333; }
+        input { flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #444; background: #2a2a2a; color: #fff; }
+        button { padding: 15px 25px; border-radius: 8px; border: none; background: #e91e63; color: white; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <h2>Categorias</h2>
+        <div class="category" onclick="alert('Carregando Romance...')">Romance</div>
+        <div class="category" onclick="alert('Carregando Dominante...')">Dominante</div>
+        <div class="category" onclick="alert('Carregando Fantasia...')">Fantasia</div>
+        <div class="category" onclick="alert('Carregando Máfia...')">Máfia</div>
+    </div>
+    <div id="main">
+        <div id="chat">
+            <div class="message">Oi! Pronto para começar nossa história?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="msgInput" placeholder="Digite sua mensagem...">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('msgInput');
+            const text = input.value;
+            if (!text) return;
+            const chat = document.getElementById('chat');
+            const msg = document.createElement('div');
+            msg.className = 'message';
+            msg.innerText = text;
+            chat.appendChild(msg);
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+</body>
+</html>
