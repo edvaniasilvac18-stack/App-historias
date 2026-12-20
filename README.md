@@ -1,2 +1,1 @@
-# App-historias
-Historias interativas com personagens de IA.
+app de conversa com IA em desenvolvimento
