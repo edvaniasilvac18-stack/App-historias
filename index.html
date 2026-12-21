@@ -1,54 +1,242 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat Interativo</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-        body { background: #121212; color: #fff; display: flex; height: 100vh; }
-        #sidebar { width: 250px; background: #1e1e1e; padding: 20px; border-right: 1px solid #333; }
-        #sidebar h2 { margin-bottom: 20px; }
-        .category { padding: 10px; margin-bottom: 10px; background: #2a2a2a; border-radius: 8px; cursor: pointer; }
-        .category:hover { background: #383838; }
-        #main { flex: 1; display: flex; flex-direction: column; }
-        #chat { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-        .message { background: #2a2a2a; padding: 10px 15px; border-radius: 10px; max-width: 70%; }
-        .input-area { padding: 20px; display: flex; gap: 10px; border-top: 1px solid #333; }
-        input { flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #444; background: #2a2a2a; color: #fff; }
-        button { padding: 15px 25px; border-radius: 8px; border: none; background: #e91e63; color: white; font-weight: bold; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre Histórias</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111014;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 24px 18px 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #e7a0c3;
+}
+
+.subtitle {
+  color: #aaa3ad;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.categories {
+  display: flex;
+  overflow-x: auto;
+  gap: 23px;
+  padding: 18px;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.categories button {
+  background: none;
+  border: none;
+  color: #aaa3ad;
+  font-size: 14px;
+  padding: 0 0 8px;
+  cursor: pointer;
+}
+
+.categories button.active {
+  color: #efa6ca;
+  border-bottom: 2px solid #efa6ca;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 15px 18px;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 14px 100px;
+}
+
+.character {
+  cursor: pointer;
+  min-width: 0;
+}
+
+.character img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #29232e;
+}
+
+.character h3 {
+  font-size: 15px;
+  margin: 9px 0 4px;
+}
+
+.character p {
+  color: #aaa3ad;
+  font-size: 12px;
+  margin: 0;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #1b181f;
+  border-top: 1px solid #302a35;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+
+.bottom button {
+  background: none;
+  border: none;
+  color: #c9bdca;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bottom button.active {
+  color: #efa6ca;
+}
+
+#chat {
+  display: none;
+  padding: 20px;
+}
+
+#chat input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid #504052;
+  background: #211c26;
+  color: white;
+}
+
+#chat button {
+  background: #b76c98;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 20px;
+  margin-top: 12px;
+}
+</style>
 </head>
+
 <body>
-    <div id="sidebar">
-        <h2>Categorias</h2>
-        <div class="category" onclick="alert('Carregando Romance...')">Romance</div>
-        <div class="category" onclick="alert('Carregando Dominante...')">Dominante</div>
-        <div class="category" onclick="alert('Carregando Fantasia...')">Fantasia</div>
-        <div class="category" onclick="alert('Carregando Máfia...')">Máfia</div>
-    </div>
-    <div id="main">
-        <div id="chat">
-            <div class="message">Oi! Pronto para começar nossa história?</div>
-        </div>
-        <div class="input-area">
-            <input type="text" id="msgInput" placeholder="Digite sua mensagem...">
-            <button onclick="sendMessage()">Enviar</button>
-        </div>
-    </div>
-    <script>
-        function sendMessage() {
-            const input = document.getElementById('msgInput');
-            const text = input.value;
-            if (!text) return;
-            const chat = document.getElementById('chat');
-            const msg = document.createElement('div');
-            msg.className = 'message';
-            msg.innerText = text;
-            chat.appendChild(msg);
-            input.value = '';
-            chat.scrollTop = chat.scrollHeight;
-        }
-    </script>
+
+<header>
+  <div class="logo">ENTRE HISTÓRIAS</div>
+  <div class="subtitle">Sua próxima história começa aqui.</div>
+</header>
+
+<nav class="categories">
+  <button class="active" onclick="filter('Todos',this)">Para você</button>
+  <button onclick="filter('Romance',this)">Romance</button>
+  <button onclick="filter('Dark',this)">Dark</button>
+  <button onclick="filter('Fantasia',this)">Fantasia</button>
+  <button onclick="filter('Ação',this)">Ação</button>
+</nav>
+
+<main id="home">
+  <h2>Personagens em destaque</h2>
+
+  <section class="characters" id="characters">
+
+    <article class="character" data-category="Romance" onclick="openChat('Damon')">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Damon">
+      <h3>Damon</h3>
+      <p>Romance · CEO</p>
+    </article>
+
+    <article class="character" data-category="Dark" onclick="openChat('Alexander')">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600" alt="Alexander">
+      <h3>Alexander</h3>
+      <p>Dark romance · Misterioso</p>
+    </article>
+
+    <article class="character" data-category="Fantasia" onclick="openChat('Lucien')">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Lucien">
+      <h3>Lucien</h3>
+      <p>Fantasia · Vampiro</p>
+    </article>
+
+    <article class="character" data-category="Ação" onclick="openChat('Benjamin')">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600" alt="Benjamin">
+      <h3>Benjamin</h3>
+      <p>Ação · Lutador</p>
+    </article>
+
+  </section>
+</main>
+
+<section id="chat">
+  <h2 id="chatName">Conversa</h2>
+  <p>Esta é uma prévia da área de conversas.</p>
+  <p>A conexão com a inteligência artificial será adicionada em outra etapa.</p>
+  <input placeholder="Escreva sua mensagem..." disabled>
+  <button onclick="closeChat()">Voltar</button>
+</section>
+
+<footer class="bottom">
+  <button class="active" onclick="goHome(this)">⌂ Início</button>
+  <button onclick="showMessage('Suas conversas aparecerão aqui.')">♡ Conversas</button>
+  <button onclick="showMessage('Seu perfil aparecerá aqui.')">◉ Perfil</button>
+</footer>
+
+<script>
+function filter(category, button) {
+  document.querySelectorAll('.categories button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+
+  document.querySelectorAll('.character').forEach(card => {
+    card.style.display =
+      category === 'Todos' || card.dataset.category === category
+      ? 'block' : 'none';
+  });
+}
+
+function openChat(name) {
+  document.getElementById('home').style.display = 'none';
+  document.querySelector('.categories').style.display = 'none';
+  document.getElementById('chat').style.display = 'block';
+  document.getElementById('chatName').textContent = name;
+}
+
+function closeChat() {
+  document.getElementById('chat').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+  document.querySelector('.categories').style.display = 'flex';
+}
+
+function goHome(button) {
+  closeChat();
+  document.querySelectorAll('.bottom button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+}
+
+function showMessage(message) {
+  alert(message);
+}
+</script>
+
 </body>
 </html>
