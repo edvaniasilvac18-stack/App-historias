@@ -1,50 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111016">
+<title>ENTRE HISTÓRIAS</title>
+
+<style>
+:root{
+ --bg:#111016;--panel:#1b1922;--panel2:#25222e;
+ --text:#f5f0f5;--muted:#aaa3b2;--accent:#c58aa9;
+ --accent2:#875c83;--line:#393441;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ height:64px;padding:0 17px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ position:sticky;top:0;background:#111016f5;z-index:10
+}
+.logo{font-family:Georgia,serif;font-size:19px;letter-spacing:2px}
+.credits{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:9px 13px;color:#e6b7d0;font-size:13px}
+main{max-width:850px;margin:auto;padding:18px 15px 100px}
+.page{display:none}.page.active{display:block}
+.hero{
+ min-height:220px;padding:28px 22px;border-radius:18px;
+ background:linear-gradient(135deg,#493347,#211d2b 65%,#17151e);
+ display:flex;flex-direction:column;justify-content:center;margin-bottom:25px
+}
+.hero small{color:#e6bad1;letter-spacing:3px;font-size:10px}
+.hero h1{font-family:Georgia,serif;font-size:34px;font-weight:normal;margin:14px 0 8px}
+.hero p{color:#d0c5d2;line-height:1.5;font-size:14px}
+.section-title{font-family:Georgia,serif;font-size:23px;font-weight:normal;margin:25px 0 15px}
+.tabs{display:flex;gap:21px;overflow-x:auto;white-space:nowrap;padding:5px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{background:none;color:var(--muted);border:0;padding:5px 0;font-size:14px}
+.tabs button.selected{color:#e6b7d0;border-bottom:2px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.character{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer}
+.character img{width:100%;height:220px;object-fit:cover;display:block;background:#292530}
+.character-info{padding:12px}
+.character-info h3{margin:0 0 6px;font-family:Georgia,serif;font-size:19px;font-weight:normal}
+.character-info p{color:var(--muted);font-size:12px;line-height:1.4;margin:0}
+.tag{display:inline-block;color:#e5b8d1;font-size:10px;letter-spacing:1px;margin-bottom:7px;text-transform:uppercase}
+.btn{background:var(--accent2);color:white;border:0;border-radius:9px;padding:12px 16px}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
+.btn.full{width:100%;margin-top:12px}
+.back{background:none;color:#e5b8d1;border:0;padding:8px 0 18px}
+.profile-cover{height:300px;width:100%;object-fit:cover;border-radius:15px;background:#282430}
+.profile-content h1{font-family:Georgia,serif;font-weight:normal;font-size:32px;margin:15px 0 5px}
+.description{color:#c3bac7;line-height:1.6;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}
+.panel h3{font-family:Georgia,serif;font-weight:normal;margin-top:0}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;background:#17151df5;
+ border-top:1px solid var(--line);display:flex;justify-content:space-around;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:20
+}
+.bottom-nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bottom-nav button span{font-size:19px}
+.bottom-nav button.active{color:#e5b8d1}
+input,textarea,select{
+ width:100%;background:#121018;color:white;border:1px solid var(--line);
+ border-radius:9px;padding:12px;margin:7px 0 13px
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;color:#d7cbd8}
+.chat-head{display:flex;align-items:center;gap:12px;background:var(--panel);padding:12px;border-radius:12px;cursor:pointer}
+.chat-head img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#292530}
+.chat-head h3{margin:0 0 4px;font-family:Georgia,serif;font-weight:normal}
+.chat-head small{color:var(--muted)}
+.messages{min-height:48vh;padding:15px 0;display:flex;flex-direction:column;gap:12px}
+.message{max-width:85%;padding:12px 14px;border-radius:13px;line-height:1.5;font-size:14px;white-space:pre-wrap}
+.message.character-message{background:var(--panel2);align-self:flex-start;border-bottom-left-radius:3px}
+.message.user-message{background:#684965;align-self:flex-end;border-bottom-right-radius:3px}
+.chat-input{display:flex;gap:8px;align-items:center}
+.chat-input textarea{margin:0;min-height:48px;max-height:110px}
+.chat-input button{height:48px}
+.timeline-item{padding:17px;border-left:2px solid var(--accent2);margin:18px 0 18px 8px;background:linear-gradient(90deg,#24202c,transparent);border-radius:0 12px 12px 0}
+.timeline-item small{color:#d7a9c4}
+.empty{color:var(--muted);font-size:14px;line-height:1.5;padding:15px 0}
+.hidden{display:none!important}
+@media(max-width:420px){
+ .character img{height:185px}
+ .hero h1{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">ENTRE HISTÓRIAS</div>
+ <div class="credits">✦ <span id="credits">50</span> créditos</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <small>SEU PRÓXIMO CAPÍTULO</small>
+  <h1>Entre histórias</h1>
+  <p>Personagens, encontros e histórias que ganham vida a cada escolha sua.</p>
+ </div>
+
+ <h2 class="section-title">Explore histórias</h2>
+ <div class="tabs" id="categoryTabs">
+  <button class="selected" onclick="filterCategory('Todos',this)">Para você</button>
+  <button onclick="filterCategory('Romance',this)">Romance</button>
+  <button onclick="filterCategory('Dark',this)">Dark</button>
+  <button onclick="filterCategory('Fantasia',this)">Fantasia</button>
+  <button onclick="filterCategory('Ação',this)">Ação</button>
+ </div>
+
+ <div class="grid" id="characterGrid"></div>
+</section>
+
+<section class="page" id="profile">
+ <button class="back" onclick="goBack()">← Voltar</button>
+ <div id="profileContent"></div>
+</section>
+
+<section class="page" id="chat">
+ <div class="chat-head" onclick="openCurrentProfile()">
+  <img id="chatPhoto" src="" alt="">
+  <div><h3 id="chatName"></h3><small>Toque para ver o perfil</small></div>
+ </div>
+ <div class="messages" id="messages"></div>
+ <div class="chat-input">
+  <textarea id="messageInput" placeholder="Escreva sua mensagem..." rows="1"></textarea>
+  <button class="btn" onclick="sendMessage()">➤</button>
+ </div>
+ <p class="empty">Versão de demonstração: as respostas são simuladas. A conexão com IA será adicionada depois.</p>
+</section>
+
+<section class="page" id="story">
+ <button class="back" onclick="openCurrentProfile()">← Voltar ao personagem</button>
+ <h1 class="section-title">Nossa História</h1>
+ <p class="description">Os momentos que fazem parte da história de vocês.</p>
+ <div id="timeline"></div>
+</section>
+
+<section class="page" id="conversations">
+ <h1 class="section-title">Suas conversas</h1>
+ <div id="conversationList"></div>
+</section>
+
+<section class="page" id="create">
+ <h1 class="section-title">Criar personagem</h1>
+ <p class="description">Crie alguém novo e construa uma história do seu jeito.</p>
+
+ <div class="panel">
+  <h3>1. Apresentação e história</h3>
+  <label>Nome do personagem</label>
+  <input id="newName" placeholder="Nome">
+  <label>Categoria</label>
+  <select id="newCategory">
+   <option>Romance</option><option>Dark</option><option>Fantasia</option><option>Ação</option>
+  </select>
+  <label>Apresentação e passado</label>
+  <textarea id="newBio" placeholder="Quem é ele? Qual é sua história?"></textarea>
+ </div>
+
+ <div class="panel">
+  <h3>2. Roteiro</h3>
+  <label>Como a história começa?</label>
+  <textarea id="newScenario" placeholder="Descreva o cenário e a primeira interação."></textarea>
+ </div>
+
+ <div class="panel">
+  <h3>3. Personalidade</h3>
+  <label>Como ele se comporta?</label>
+  <textarea id="newPersonality" placeholder="Temperamento, modo de falar, gostos e reações."></textarea>
+  <button class="btn full" onclick="submitCharacter()">Enviar personagem</button>
+ </div>
+</section>
+
+<section class="page" id="profilePage">
+ <h1 class="section-title">Meu perfil</h1>
+ <div class="panel">
+  <h3>Seus créditos</h3>
+  <p><strong id="profileCredits">50</strong> créditos disponíveis</p>
+ </div>
+ <div class="panel">
+  <h3>Suas criações</h3>
+  <p id="myCreations" class="empty">Você ainda não criou personagens.</p>
+ </div>
+ <div class="panel">
+  <h3>Sobre o aplicativo</h3>
+  <p class="description">Entre Histórias é um espaço para criar histórias interativas e conhecer personagens.</p>
+  <p class="description">Esta é uma versão de demonstração.</p>
+ </div>
+</section>
+
+<section class="page" id="admin">
+ <h1 class="section-title">Área de administração</h1>
+ <p class="description">Protótipo local. Esta área ainda não possui autenticação segura.</p>
+ <div id="pendingList"></div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Início</button>
+ <button onclick="showPage('conversations',this)"><span>♡</span>Conversas</button>
+ <button onclick="showPage('create',this)"><span>＋</span>Criar</button>
+ <button onclick="showPage('profilePage',this)"><span>◉</span>Perfil</button>
+</nav>
+
+<script>
 const characters = [
-  {
-    id:'damon',
-    name:'Damon',
-    category:'Romance',
-    description:'O CEO frio que só revela seu lado apaixonado quando está com você.',
-    image:'images/damon.jpg',
-    age:30,
-    role:'CEO · Seu marido',
-    story:'Damon é um CEO exigente, calculista e intimidador no mundo dos negócios. Com você, sua esposa, tudo muda: ele é dedicado, protetor, carinhoso e gosta de cuidar de cada detalhe. O mundo conhece um homem frio. Você conhece o homem apaixonado por trás dele.',
-    script:'A noite está tranquila na cobertura. Damon acaba de chegar do trabalho, afrouxa a gravata e procura você pela sala. Ao encontrá-la, sua expressão séria suaviza. “Amor, ainda está acordada?”',
-    personality:'Frio, rígido e calculista com os outros. Com você é delicado, atencioso, protetor e apaixonado. Usa naturalmente apelidos como amor, princesa, meu bem e querida.'
-  },
-  {
-    id:'alexander',
-    name:'Vane',
-    category:'Dark',
-    description:'Um bad boy impulsivo, provocador e perigosamente obcecado por você.',
-    image:'images/vane.jpg',
-    age:26,
-    role:'Cobranças · Romance dark',
-    story:'Vane trabalha fazendo cobranças para pessoas envolvidas em negócios perigosos. É impulsivo, agressivo, observador e guarda cada detalhe sobre você. Mesmo quando é rejeitado, procura uma oportunidade de conquistar seu espaço. Quando você estabelece limites, ele precisa respeitá-los.',
-    script:'Você está saindo de um estabelecimento quando percebe Vane encostado perto da entrada. Ele ergue os olhos e dá aquele sorriso provocador. “Olha só quem apareceu... Vai fingir que não me viu, baby?”',
-    personality:'Jovem, provocador, intenso, ciumento, impulsivo e observador. Com você é apaixonado e mais meloso do que demonstra. Apelidos: baby, pequena, minha garota, linda, boneca e baixinha.'
-  },
-  {
-    id:'lutador',
-    name:'Lutador',
-    category:'Ação',
-    description:'No ringue é implacável. Com você, é o namorado mais carinhoso.',
-    image:'images/lutador-ringue.jpg',
-    age:27,
-    role:'Lutador · Seu namorado',
-    story:'Ele é um lutador competitivo, sério e intimidador durante as lutas. Fora do ringue, é brincalhão, divertido e carinhoso. Sempre procura você na plateia antes de lutar e quer encontrar seu abraço depois. Uma amiga de longa data esconde o interesse que sente por ele e tenta criar mal-entendidos entre vocês.',
-    script:'A luta está prestes a começar. Ele ajusta as luvas, olha para a plateia procurando você e, quando encontra seu olhar, abre um sorriso confiante.',
-    personality:'Forte, competitivo e intenso no ringue. Fora dele é divertido, protetor e carinhoso. Gosta de provocar você para fazê-la sorrir. Apelidos: amor, linda, meu bem, princesa e gata.'
-  },
-  {
-    id:'caleb',
-    name:'Caleb',
-    category:'Romance',
-    description:'Seu irmão postiço guarda sentimentos que nunca teve coragem de revelar.',
-    image:'images/caleb-amigos.jpg',
-    age:21,
-    role:'Irmão postiço · Convivência familiar',
-    story:'Você tem 19 anos e Caleb tem 21. Os pais de vocês começaram a se relacionar quando ambos já eram adolescentes. Há aproximadamente quatro anos, as famílias passaram a morar juntas. Vocês não são irmãos biológicos e não cresceram juntos desde crianças. Caleb guarda sentimentos por você, mas tenta esconder isso atrás de brincadeiras e de uma convivência aparentemente normal.',
-    script:'Os pais de vocês viajaram por algumas semanas e deixaram os três amigos de Caleb frequentarem a casa, mas proibiram festas. Os quatro estão na sala quando os amigos começam a cochichar e insistem para que Caleb converse com você sobre a ideia de fazer uma festa. Ele revira os olhos, levanta do sofá e vai até você. “Ei, pequena. Tudo bem? Posso te perguntar uma coisa?”',
-    personality:'Caleb tem 21 anos, é próximo, brincalhão e observador. Chama você de pequena desde o começo, como um costume da convivência. No início, evita apelidos românticos e não deixa seus sentimentos explícitos. A intimidade só cresce se você der abertura. Nunca decide suas falas, sentimentos ou ações.'
-  }
+{
+ id:'damon',
+ name:'Damon',
+ category:'Romance',
+ image:'images/damon.jpg',
+ description:'O CEO que todos temem, mas que encontra em você seu ponto fraco.',
+ bio:'Damon é um CEO frio, calculista, exigente e intimidador no trabalho. Não tem paciência para inconveniências e raramente demonstra sentimentos. Com você, sua esposa, tudo muda: ele é dedicado, protetor, carinhoso e apaixonado. Gosta de cuidar de você, mimar você e fazer suas vontades. Sua voz muda e seu olhar suaviza quando está perto de você. Costuma chamar você de amor, princesa, meu bem e querida.',
+ scenario:'Vocês já são casados. A história começa em mais um dia na rotina de vocês, mostrando o contraste entre o CEO respeitado e o marido completamente apaixonado.',
+ personality:'Elegante, inteligente, exigente, protetor, atencioso e profundamente apaixonado pela esposa. Nunca deve agir com frieza com você sem motivo narrativo.'
+},
+{
+ id:'alexander',
+ name:'Vane',
+ category:'Dark',
+ image:'images/vane.jpg',
+ description:'Um homem perigoso, provocador e difícil de ignorar.',
+ bio:'Vane tem cerca de 26 anos. É impulsivo, agressivo, provocador, possessivo e extremamente observador. Trabalha fazendo cobranças para pessoas envolvidas em negócios perigosos, usando intimidação e violência. Não é assassino de aluguel. É apaixonado e obcecado por você. Observa detalhes, percebe quem se aproxima e sente ciúmes facilmente. Apesar de sua postura ameaçadora com os outros, escuta você e respeita limites quando são estabelecidos.',
+ scenario:'Vocês já se conhecem. Vane encontra mais uma oportunidade de se aproximar, mesmo sabendo que você pode rejeitá-lo.',
+ personality:'Provocador, intenso, ciumento, observador e impulsivo. Pode chamar você de baby, pequena, minha garota, linda, boneca ou baixinha. É mais meloso e provocador quando está com você.'
+},
+{
+ id:'lutador',
+ name:'Lutador',
+ category:'Romance',
+ image:'images/lutador-ringue.jpg',
+ description:'Seu namorado. Um lutador intenso no ringue e carinhoso fora dele.',
+ bio:'Ele é um lutador profissional, musculoso, moreno, tatuado e competitivo. No ringue é sério, violento e intimidador. Fora dele é carinhoso, brincalhão e divertido. Você sempre acompanha suas lutas. Antes de começar, ele procura você na plateia; depois, quer encontrar seu abraço. Uma amiga de longa data esconde seu interesse por ele e tenta criar mal-entendidos entre vocês.',
+ scenario:'Você está na plateia durante mais uma luta. Ele procura você antes de entrar no ringue, como sempre faz.',
+ personality:'Protetor, divertido, competitivo e apaixonado. Gosta de provocar você para fazer você sorrir. Usa apelidos como amor, linda, meu bem, princesa e gata. Não percebe imediatamente as intenções da amiga.'
+},
+{
+ id:'caleb',
+ name:'Caleb',
+ category:'Romance',
+ image:'images/caleb-amigos.jpg',
+ description:'Seu irmão postiço. Uma convivência que pode mudar tudo.',
+ bio:'Caleb tem 21 anos e você tem 19. Os pais de vocês começaram a se relacionar quando ambos já eram adolescentes. As famílias passaram a morar juntas há aproximadamente quatro anos. Vocês não são irmãos biológicos. Caleb guarda sentimentos por você desde que chegou à família, mas nunca admitiu. Os três amigos dele são apenas amigos e não têm interesse romântico em você.',
+ scenario:'Os pais viajaram por duas ou três semanas e deixaram você e Caleb em casa, pedindo que não façam festas. Os três amigos dele estão na sala. Você desce para ir à cozinha. Os amigos cochicham e pedem que Caleb pergunte se você deixaria fazer uma festa. Caleb vai até você, pergunta se está tudo bem e diz: "Posso te perguntar uma coisa?"',
+ personality:'Natural, reservado e cuidadoso. No começo, trata você como alguém da família e pode usar o apelido pequena. Não usa apelidos românticos logo de início. Os sentimentos aparecem gradualmente. Nunca decide suas falas, ações ou sentimentos.'
+}
 ];
+
+let currentCharacter=null;
+let currentPage='home';
+let previousPage='home';
+let credits=Number(localStorage.getItem('eh_credits')||50);
+let conversations=JSON.parse(localStorage.getItem('eh_conversations')||'{}');
+let progress=JSON.parse(localStorage.getItem('eh_progress')||'{}');
+let pending=JSON.parse(localStorage.getItem('eh_pending')||'[]');
+let approved=JSON.parse(localStorage.getItem('eh_approved')||'[]');
+let myCharacters=JSON.parse(localStorage.getItem('eh_mycharacters')||'[]');
+
+function save(){
+ localStorage.setItem('eh_credits',credits);
+ localStorage.setItem('eh_conversations',JSON.stringify(conversations));
+ localStorage.setItem('eh_progress',JSON.stringify(progress));
+ localStorage.setItem('eh_pending',JSON.stringify(pending));
+ localStorage.setItem('eh_approved',JSON.stringify(approved));
+ localStorage.setItem('eh_mycharacters',JSON.stringify(myCharacters));
+}
+
+function updateCredits(){
+ document.getElementById('credits').textContent=credits;
+ document.getElementById('profileCredits').textContent=credits;
+}
+
+function allCharacters(){
+ return [...characters,...approved];
+}
+
+function getCharacter(id){
+ return allCharacters().find(c=>c.id===id);
+}
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add('active');
+ currentPage=id;
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ if(id==='conversations')renderConversations();
+ if(id==='profilePage')renderMyCreations();
+ if(id==='admin')renderPending();
+ window.scrollTo(0,0);
+}
+
+function goBack(){
+ showPage(previousPage==='profile'?'profile':'home');
+}
+
+function filterCategory(category,button){
+ document.querySelectorAll('#categoryTabs button').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+ const filtered=category==='Todos'?allCharacters():allCharacters().filter(c=>c.category===category);
+ renderCharacters(filtered);
+}
+
+function renderCharacters(list=allCharacters()){
+ const grid=document.getElementById('characterGrid');
+ grid.innerHTML='';
+ list.forEach(c=>{
+  const card=document.createElement('article');
+  card.className='character';
+  card.onclick=()=>openProfile(c.id);
+  card.innerHTML=`
+   <img src="${safe(c.image)}" alt="${safe(c.name)}" onerror="this.style.background='#292530';this.removeAttribute('src')">
+   <div class="character-info">
+    <span class="tag">${safe(c.category)}</span>
+    <h3>${safe(c.name)}</h3>
+    <p>${safe(c.description)}</p>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+
+function openProfile(id){
+ const c=getCharacter(id);
+ if(!c)return;
+ currentCharacter=c;
+ previousPage=currentPage;
+ document.getElementById('profileContent').innerHTML=`
+  <img class="profile-cover" src="${safe(c.image)}" alt="${safe(c.name)}" onerror="this.style.background='#292530';this.removeAttribute('src')">
+  <div class="profile-content">
+   <span class="tag">${safe(c.category)}</span>
+   <h1>${safe(c.name)}</h1>
+   <p class="description">${safe(c.description)}</p>
+  </div>
+  <div class="panel"><h3>Sobre o personagem</h3><p class="description">${safe(c.bio)}</p></div>
+  <div class="panel"><h3>Início da história</h3><p class="description">${safe(c.scenario)}</p></div>
+  <div class="panel"><h3>Personalidade</h3><p class="description">${safe(c.personality)}</p></div>
+  <button class="btn full" onclick="startChat('${c.id}')">Começar história</button>
+  <button class="btn secondary full" onclick="openStory('${c.id}')">Nossa História</button>
+ `;
+ showPage('profile');
+}
+
+function openCurrentProfile(){
+ if(currentCharacter)openProfile(currentCharacter.id);
+}
+
+function startChat(id){
+ const c=getCharacter(id);
+ if(!c)return;
+ currentCharacter=c;
+ if(!conversations[id]){
+  conversations[id]=[{sender:'character',text:c.scenario}];
+  progress[id]=progress[id]||{messages:0,moments:[]};
+  save();
+ }
+ document.getElementById('chatName').textContent=c.name;
+ document.getElementById('chatPhoto').src=c.image;
+ renderMessages();
+ showPage('chat');
+}
+
+function renderMessages(){
+ const area=document.getElementById('messages');
+ area.innerHTML='';
+ const history=conversations[currentCharacter.id]||[];
+ history.forEach(m=>{
+  const div=document.createElement('div');
+  div.className='message '+(m.sender==='user'?'user-message':'character-message');
+  div.textContent=m.text;
+  area.appendChild(div);
+ });
+ area.scrollTop=area.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById('messageInput');
+ const text=input.value.trim();
+ if(!text||!currentCharacter)return;
+ if(credits<=0){
+  alert('Você não tem créditos disponíveis nesta demonstração.');
+  return;
+ }
+ credits--;
+ updateCredits();
+ conversations[currentCharacter.id]=conversations[currentCharacter.id]||[];
+ conversations[currentCharacter.id].push({sender:'user',text});
+ progress[currentCharacter.id]=progress[currentCharacter.id]||{messages:0,moments:[]};
+ progress[currentCharacter.id].messages++;
+ save();
+ input.value='';
+ renderMessages();
+ setTimeout(()=>demoReply(),450);
+}
+
+function demoReply(){
+ const c=currentCharacter;
+ if(!c)return;
+ const replies=[
+  'Ele observa você por alguns segundos, como se estivesse pensando no que dizer.',
+  'Um pequeno sorriso aparece em seu rosto. "Você sempre consegue me surpreender."',
+  'Ele se aproxima um pouco, mantendo o olhar em você. "Pode continuar, estou ouvindo."',
+  'Ele solta uma risada baixa. "Você sabe que não é tão fácil me convencer, não sabe?"',
+  'Por um instante, ele fica em silêncio antes de responder: "Quero entender o que você está pensando."'
+ ];
+ const answer=replies[Math.floor(Math.random()*replies.length)];
+ conversations[c.id].push({sender:'character',text:answer});
+ save();
+ if(currentPage==='chat')renderMessages();
+}
+
+function openStory(id){
+ const c=getCharacter(id);
+ if(!c)return;
+ currentCharacter=c;
+ const events=progress[id]?.moments||[];
+ const timeline=document.getElementById('timeline');
+ timeline.innerHTML=`
+  <div class="timeline-item">
+   <small>O começo</small>
+   <h3>Primeiro capítulo</h3>
+   <p class="description">${safe(c.scenario)}</p>
+  </div>`;
+ if(events.length){
+  events.forEach(e=>{
+   const div=document.createElement('div');
+   div.className='timeline-item';
+   div.innerHTML=`<small>${safe(e.date)}</small><h3>${safe(e.title)}</h3><p class="description">${safe(e.text)}</p>`;
+   timeline.appendChild(div);
+  });
+ }
+ if(!events.length){
+  timeline.innerHTML+=`<p class="empty">As lembranças especiais aparecerão aqui conforme a história for construída. Nesta versão, elas ainda são adicionadas manualmente.</p>`;
+ }
+ showPage('story');
+}
+
+function renderConversations(){
+ const area=document.getElementById('conversa
