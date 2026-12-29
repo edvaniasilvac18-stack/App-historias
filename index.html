@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entre Histórias</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111016;color:#f5f1f7;font-family:Arial,sans-serif}
@@ -43,13 +42,9 @@ button{cursor:pointer}
 .bottom button span{display:block;font-size:19px;margin-bottom:4px}
 body{padding-bottom:75px}
 .notice{font-size:12px;color:#a99eae;line-height:1.5}
-@media(max-width:420px){
-.character img{height:180px}
-main{padding:14px}
-}
+@media(max-width:420px){.character img{height:180px}main{padding:14px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -130,40 +125,40 @@ main{padding:14px}
 <script>
 const characters = [
 {
- id:"damon",
- name:"Damon",
- category:"Romance",
- role:"CEO",
- image:"images/damon.jpg",
- description:"CEO frio, calculista e exigente com todos. No entanto, com a mulher que ama, é dedicado, protetor, carinhoso e completamente apaixonado.",
- opening:"Damon ergue os olhos dos documentos sobre a mesa. Ao perceber sua presença, sua expressão séria suaviza.\n\n**Damon:** Amor, finalmente. Venha cá. Como foi seu dia?"
+id:"damon",
+name:"Damon",
+category:"Romance",
+role:"CEO",
+image:"images/Damon.CEO.jpeg",
+description:"CEO frio, calculista e exigente com todos. Com a mulher que ama, é dedicado, protetor, carinhoso e completamente apaixonado.",
+opening:"Damon ergue os olhos dos documentos sobre a mesa. Ao perceber sua presença, sua expressão séria suaviza.\n\nDamon: Amor, finalmente. Venha cá. Como foi seu dia?"
 },
 {
- id:"vane",
- name:"Vane",
- category:"Dark",
- role:"Bad Boy",
- image:"images/vane.jpg",
- description:"Provocador, impulsivo, possessivo e extremamente observador. Trabalha fazendo cobranças para pessoas envolvidas em negócios perigosos. Por trás da postura rebelde, esconde uma paixão intensa por você.",
- opening:"Vane está encostado em seu carro, com as mãos nos bolsos da jaqueta. Quando percebe você, um sorriso provocador aparece em seu rosto.\n\n**Vane:** Olha só quem apareceu... Vai fingir que não me viu ou vai falar comigo, baby?"
+id:"vane",
+name:"Vane",
+category:"Dark",
+role:"Bad Boy",
+image:"images/Vane.Badboy.jpeg",
+description:"Provocador, impulsivo, possessivo e extremamente observador. Trabalha fazendo cobranças para pessoas envolvidas em negócios perigosos. Por trás da postura rebelde, esconde uma paixão intensa por você.",
+opening:"Vane está encostado em seu carro. Quando percebe você, um sorriso provocador aparece em seu rosto.\n\nVane: Olha só quem apareceu... Vai fingir que não me viu ou vai falar comigo, baby?"
 },
 {
- id:"ethan",
- name:"Ethan",
- category:"Ação",
- role:"Lutador",
- image:"images/lutador-ringue.jpg",
- description:"Um lutador intenso, competitivo e intimidador no ringue. Fora dele, é carinhoso, brincalhão e apaixonado. Gosta de provocar você e sempre procura seu olhar antes de uma luta.",
- opening:"Ethan termina de enrolar as faixas nas mãos e olha em sua direção. O sorriso aparece imediatamente.\n\n**Ethan:** Aí está minha garota. Estava esperando você chegar. Vem me dar sorte antes da luta?"
+id:"ethan",
+name:"Ethan",
+category:"Ação",
+role:"Lutador",
+image:"images/Ethan o lutador.jpeg",
+description:"Um lutador intenso, competitivo e intimidador no ringue. Fora dele, é carinhoso, brincalhão e apaixonado. Gosta de provocar você e sempre procura seu olhar antes de uma luta.",
+opening:"Ethan termina de enrolar as faixas nas mãos e olha em sua direção. O sorriso aparece imediatamente.\n\nEthan: Aí está minha garota. Estava esperando você chegar. Vem me dar sorte antes da luta?"
 },
 {
- id:"caleb",
- name:"Caleb",
- category:"Romance",
- role:"Irmão postiço",
- image:"images/caleb-amigos.jpg",
- description:"Caleb tem 21 anos e você tem 19. As famílias passaram a morar juntas quando vocês já eram adolescentes. Ele esconde sentimentos por você há anos. Seus amigos Kai, Noah e Zach convivem com vocês e participam ativamente da história.",
- opening:"A sala está ocupada por Caleb e seus três amigos. Kai está jogado no sofá, Noah mexe no celular e Zach conversa com os outros dois. Quando você aparece, os três trocam olhares discretos.\n\n**Kai:** Cara, vai logo perguntar.\n\n**Noah:** Você é o único que consegue falar com ela sem parecer um interrogatório.\n\n**Zach:** Vai, Caleb. A gente espera aqui.\n\nCaleb revira os olhos e se levanta, caminhando até você.\n\n**Caleb:** Ei, pequena. Tudo bem? Posso te perguntar uma coisa?"
+id:"caleb",
+name:"Caleb",
+category:"Romance",
+role:"Irmão postiço",
+image:"images/Caleb e seus amigos kai,Noah e zach.jpeg",
+description:"Caleb tem 21 anos e você tem 19. As famílias passaram a morar juntas quando vocês já eram adolescentes. Ele esconde sentimentos por você há anos. Seus amigos Kai, Noah e Zach convivem com vocês e participam ativamente da história.",
+opening:"A sala está ocupada por Caleb e seus três amigos. Kai está jogado no sofá, Noah mexe no celular e Zach conversa com os outros dois. Quando você aparece, os três trocam olhares discretos.\n\nKai: Cara, vai logo perguntar.\n\nNoah: Você é o único que consegue falar com ela sem parecer um interrogatório.\n\nZach: Vai, Caleb. A gente espera aqui.\n\nCaleb revira os olhos e se levanta, caminhando até você.\n\nCaleb: Ei, pequena. Tudo bem? Posso te perguntar uma coisa?"
 }
 ];
 
@@ -210,17 +205,17 @@ function hideSections(){
 function showSection(id){
  hideSections();
  document.getElementById(id).classList.remove("hidden");
+ if(id==="conversations")renderConversationList();
 }
 
-function showHome(){
- showSection("home");
-}
+function showHome(){showSection("home")}
 
 function openProfile(id){
  selected = characters.find(c=>c.id===id);
  if(!selected)return;
- document.getElementById("profileImage").src = selected.image;
- document.getElementById("profileImage").style.display = "block";
+ const img = document.getElementById("profileImage");
+ img.src = selected.image;
+ img.style.display = "block";
  document.getElementById("profileCategory").textContent = selected.role;
  document.getElementById("profileName").textContent = selected.name;
  document.getElementById("profileDescription").textContent = selected.description;
@@ -237,7 +232,6 @@ function beginChat(){
  document.getElementById("chatName").textContent = selected.name;
  document.getElementById("chatSubtitle").textContent = selected.role;
  showSection("chat");
-
  if(!conversations[selected.id]){
   conversations[selected.id] = [{who:"character",text:selected.opening}];
   saveConversations();
@@ -261,16 +255,13 @@ function sendMessage(){
  const input = document.getElementById("messageInput");
  const text = input.value.trim();
  if(!text || !selected)return;
-
  conversations[selected.id].push({who:"user",text});
  input.value = "";
  saveConversations();
  renderChat();
 
  setTimeout(()=>{
-  const reply = selected.id==="caleb"
-   ? calebReply(text)
-   : genericReply(selected);
+  const reply = selected.id==="caleb" ? calebReply(text) : genericReply(selected);
   conversations[selected.id].push({who:"character",text:reply});
   saveConversations();
   renderChat();
@@ -281,22 +272,19 @@ function calebReply(text){
  const t = text.toLowerCase();
 
  if(t.includes("festa") || t.includes("festinha")){
-  return "**Caleb:** Então... os meninos estão querendo fazer uma festa enquanto nossos pais estão viajando. Eu disse que precisava conversar com você primeiro.\n\n**Kai:** (Da sala) A gente pode ajudar a organizar!\n\n**Noah:** E prometemos não destruir a casa.\n\n**Zach:** Pelo menos vamos tentar.";
+  return "Caleb: Então... os meninos estão querendo fazer uma festa enquanto nossos pais estão viajando. Eu disse que precisava conversar com você primeiro.\n\nKai: A gente pode ajudar a organizar!\n\nNoah: E prometemos não destruir a casa.\n\nZach: Pelo menos vamos tentar.";
  }
-
  if(t.includes("kai") || t.includes("noah") || t.includes("zach")){
-  return "**Caleb:** Você sabe como eles são. Kai não para quieto, Noah acha que sempre tem uma solução e Zach normalmente entra na onda dos dois.\n\n**Kai:** (Da sala) Eu ouvi isso!\n\n**Caleb:** Era para ouvir mesmo.";
+  return "Caleb: Você sabe como eles são. Kai não para quieto, Noah acha que sempre tem uma solução e Zach normalmente entra na onda dos dois.\n\nKai: Eu ouvi isso!\n\nCaleb: Era para ouvir mesmo.";
  }
-
  if(t.includes("pais") || t.includes("viagem")){
-  return "**Caleb:** Eles só pediram para a gente cuidar da casa e não fazer nenhuma besteira. O que, considerando aqueles três, já é uma missão difícil.\n\n**Noah:** (Da sala) Estamos ouvindo, cara!";
+  return "Caleb: Eles só pediram para a gente cuidar da casa e não fazer nenhuma besteira. O que, considerando aqueles três, já é uma missão difícil.\n\nNoah: Estamos ouvindo, cara!";
  }
-
  const replies = [
-  "**Caleb:** Ele observa você por um instante, tentando entender sua reação. **Caleb:** Certo... só queria saber o que você pensa sobre isso.",
-  "**Caleb:** Um pequeno sorriso aparece em seu rosto. **Caleb:** Você sabe que pode falar comigo, não sabe, pequena?",
-  "**Kai:** (Da sala) Caleb, você vai demorar aí?\n\n**Caleb:** Dá para vocês ficarem quietos por dois minutos?",
-  "**Zach:** (Da sala) A gente só está tentando ajudar!\n\n**Caleb:** Vocês estão atrapalhando."
+  "Caleb observa você por um instante. Caleb: Certo... só queria saber o que você pensa sobre isso.",
+  "Caleb: Você sabe que pode falar comigo, não sabe, pequena?",
+  "Kai: Caleb, você vai demorar aí?\n\nCaleb: Dá para vocês ficarem quietos por dois minutos?",
+  "Zach: A gente só está tentando ajudar!\n\nCaleb: Vocês estão atrapalhando."
  ];
  return replies[Math.floor(Math.random()*replies.length)];
 }
@@ -304,19 +292,19 @@ function calebReply(text){
 function genericReply(character){
  const replies = {
   damon:[
-   "**Damon:** Venha cá, amor. Quero ouvir tudo o que aconteceu.",
-   "**Damon:** Você sabe que não precisa esconder nada de mim, querida.",
-   "**Damon:** Ele deixa o que está fazendo de lado e presta atenção em você."
+   "Damon: Venha cá, amor. Quero ouvir tudo o que aconteceu.",
+   "Damon: Você sabe que não precisa esconder nada de mim, querida.",
+   "Damon deixa o que está fazendo de lado e presta atenção em você."
   ],
   vane:[
-   "**Vane:** Está tentando me provocar, baby? Porque está funcionando.",
-   "**Vane:** Ele solta uma risada baixa, sem tirar os olhos de você.",
-   "**Vane:** Você é uma distração e tanto, pequena. Já percebeu?"
+   "Vane: Está tentando me provocar, baby? Porque está funcionando.",
+   "Vane solta uma risada baixa, sem tirar os olhos de você.",
+   "Vane: Você é uma distração e tanto, pequena. Já percebeu?"
   ],
   ethan:[
-   "**Ethan:** Ele sorri e se aproxima, claramente divertido com sua resposta.",
-   "**Ethan:** Sabia que você ia dizer alguma coisa assim, linda.",
-   "**Ethan:** Depois da luta, quero você comigo. Sem desculpas."
+   "Ethan sorri e se aproxima, claramente divertido com sua resposta.",
+   "Ethan: Sabia que você ia dizer alguma coisa assim, linda.",
+   "Ethan: Depois da luta, quero você comigo. Sem desculpas."
   ]
  };
  const list = replies[character.id] || ["Ele olha para você, esperando sua resposta."];
@@ -351,12 +339,6 @@ function renderConversationList(){
   list.appendChild(button);
  });
 }
-
-const originalShowSection = showSection;
-showSection = function(id){
- originalShowSection(id);
- if(id==="conversations")renderConversationList();
-};
 
 renderCharacters();
 </script>
